@@ -7,8 +7,8 @@ symmetry at r = 0 handled by the ghost value u(0) = (4 u_0 - u_1)/3.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 import math
+from dataclasses import dataclass, field
 
 import numpy as np
 import scipy.sparse as sp

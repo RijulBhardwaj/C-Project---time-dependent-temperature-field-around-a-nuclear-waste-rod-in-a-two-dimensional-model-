@@ -1,12 +1,11 @@
 import math
 
-import numpy as np
 import streamlit as st
 
 from waste_rod import solve, summarize
-from waste_rod.physics import PRESETS, build_problem, deposited_power_ratio, diffusivity_m2_per_yr
+from waste_rod.physics import PRESETS, build_problem, deposited_power_ratio
 from waste_rod.plots import envelope_figure, field_csv, heatmap_animation, series_csv, series_figure
-from waste_rod.solver import source_weights, stable_dt
+from waste_rod.solver import stable_dt
 
 MAX_FTCS_STEPS = 250_000
 

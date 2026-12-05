@@ -1,5 +1,8 @@
 """Run all validation checks and write validation_results.json."""
-import json, pathlib, sys
+import json
+import pathlib
+import sys
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from waste_rod.validation import run_all
 

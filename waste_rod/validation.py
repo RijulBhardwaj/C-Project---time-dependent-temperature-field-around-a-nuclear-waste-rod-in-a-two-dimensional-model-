@@ -7,7 +7,7 @@ import subprocess
 
 import numpy as np
 
-from .solver import Problem, solve, stable_dt
+from .solver import Problem, solve
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 C_DEFAULT = dict(alpha=3153.6, q0=3153.6 * 10 / 625, tau=1.0, ra=25.0, rb=100.0, n=19, t_end=2.0,
@@ -72,7 +72,8 @@ def gaussian_error(n, scheme, alpha=1.0, rb=30.0, t0=1.0, t1=2.0, cfl=0.4, steps
             lap[1:] += lo[1:] * u[:-1]
             u = u + dt * lap
     else:
-        import scipy.sparse as sp, scipy.sparse.linalg as spla
+        import scipy.sparse as sp
+        import scipy.sparse.linalg as spla
         L = S._matrix(lo, di, up)
         I = sp.identity(n, format="csc")
         lu = spla.splu((I - 0.5 * dt * L).tocsc())
@@ -110,7 +111,8 @@ def gaussian_convergence():
         lo, di, up = S._operator(p)
         r = p.r
         u = gaussian_exact(r, 1.0, 1.0, 1.0)
-        import scipy.sparse as sp, scipy.sparse.linalg as spla
+        import scipy.sparse as sp
+        import scipy.sparse.linalg as spla
         L = S._matrix(lo, di, up); I = sp.identity(n, format="csc"); dt = 1.0 / steps
         lu = spla.splu((I - 0.5 * dt * L).tocsc()); R = (I + 0.5 * dt * L).tocsr()
         for _ in range(steps):

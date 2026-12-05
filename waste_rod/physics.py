@@ -1,8 +1,8 @@
 """Physical parameter conversion and material presets (units: m, yr, K, W)."""
 from __future__ import annotations
 
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 from .solver import Problem
 

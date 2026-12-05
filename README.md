@@ -73,6 +73,41 @@ This is the main reason the Python result differs from the original C output; Py
 Other defaults (500 W/m, half-life 30 yr, rod radius 0.5 m, limit 100 C, 15 C ambient) are illustrative round numbers, not taken from a specific design.
 The 30 yr half-life is chosen near that of Cs-137/Sr-90, which dominate early decay heat; real decay heat is a sum of many exponentials.
 
+## Repository layout page (v2): canister spacing
+The question: how far apart must canisters be so that the canister surface stays below 100 C? The **Repository layout** page implements the
+KBS-3V analytical method of SKB TR-03-09 (https://skb.com/publication/21133/TR-03-09.pdf):
+- canister power from the published 7-exponential fit (Table 2-1; interpolated to 1700 W), not a single half-life;
+- rock-wall temperature at canister mid-height = superposition of the reference canister and its two nearest neighbours (compound line sources) and all other
+  canisters of an infinite array of tunnels (point sources), via the exact step response and a discrete convolution with the decay curve;
+- plus the steady temperature drop across the bentonite buffer (TR-03-09 Eq. 3-4, mid-height flux 0.92 x mean surface flux);
+- an optimiser (`waste_rod.repository.min_spacing`, Brent's method) for the minimum canister spacing with `limit - margin` as the target;
+- plan-view map of rock temperature for a finite panel; spacing-vs-peak curve.
+
+Validation against numbers printed in TR-03-09 (run on the page and in `tests/test_repository.py`):
+
+| case | published | this model |
+|---|---|---|
+| Aberg, 1625 W, 7.5 m, rock 2.8 W/m/K, 15 C: peak canister surface | 77.6 C | 77.85 C |
+| Forsmark (1700 W, 3.0 W/m/K, 2.08 MJ/m3/K, 12 C, 40 m tunnels), 80 C allowed: min. spacing | ~6.3-6.35 m | 6.46 m |
+| same, 75 C allowed (Fig 11-2) | ~7.5 m | 7.55 m |
+| same, 70 C allowed (Fig 11-2) | 9.2 m | 9.28 m |
+
+Deviations of 0.05-0.25 C and 0.05-0.15 m. The 77.6 C text in TR-03-09 cites Fig 5-7 (1700 W) and Fig 5-9 (1625 W); 1625 W is the Aberg reference power, which this table uses
+(at 1700 W the model gives 80.5 C). Dimensions used (4.835 m canister, 0.525 m radius, 1.75 m hole) are from the same report.
+Limitations: KBS-3V only; no gaps (covered by the margin); constant conductivity (TR-03-09 estimates under 3% effect); homogeneous rock; no ground surface; tunnel/backfill not modelled;
+infinite array is conservative for a finite panel. Not for licensing.
+
+## Who it's for / business value
+Safety-case and layout engineers at waste-management organisations and consultancies, and students. Spacing sets rock volume and excavation cost, so a fast,
+transparent first pass (seconds, no 3D FE model) lets teams explore power, conductivity, tunnel spacing and margin choices before running COMSOL/OpenGeoSys-class codes.
+
+## Metrics before -> after
+Tests 19 -> 28 passing (new: decay curve, monotonicity, optimiser, grid convergence, 4 published benchmarks, page smoke test). Optimiser time: about 0.4 s per spacing solve (measured locally).
+Max benchmark deviation: 0.25 C / 0.15 m.
+
+## Deploy
+share.streamlit.io: repository above, branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13, no secrets. Local: `pip install -r requirements.txt && streamlit run streamlit_app.py`.
+
 ## Limitations
 - Radially symmetric 2D cross-section of an infinitely long rod: no axial heat loss, no repository layout, no neighbouring canisters.
 - Constant, isotropic, homogeneous properties (real conductivity varies with temperature, saturation and bedding; no water flow, no gap or buffer between rod and rock).

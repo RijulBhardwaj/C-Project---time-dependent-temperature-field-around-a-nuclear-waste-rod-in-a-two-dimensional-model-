@@ -5,11 +5,11 @@ import subprocess
 import numpy as np
 import pytest
 
-from waste_rod import Problem, solve, summarize, time_above, disc_field
+from waste_rod import Problem, disc_field, solve, summarize, time_above
 from waste_rod import validation as V
-from waste_rod.physics import PRESETS, build_problem, diffusivity_m2_per_yr, deposited_power_ratio
-from waste_rod.plots import series_csv, field_csv, heatmap_animation
-from waste_rod.solver import stable_dt, source_weights
+from waste_rod.physics import PRESETS, build_problem, deposited_power_ratio, diffusivity_m2_per_yr
+from waste_rod.plots import field_csv, heatmap_animation, series_csv
+from waste_rod.solver import source_weights
 
 
 def test_time_above_linear():
