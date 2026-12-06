@@ -1,5 +1,7 @@
 # Waste Rod Thermal Simulator
 
+**Live app:** [https://rijulbhardwaj-c-project---time-dependent--streamlit-app-njtnrz.streamlit.app/](https://rijulbhardwaj-c-project---time-dependent--streamlit-app-njtnrz.streamlit.app/)
+
 [![ci](https://github.com/RijulBhardwaj/c-project---time-dependent-temperature-field-around-a-nuclear-waste-rod-in-a-two-dimensional-model-/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm)](https://github.com/RijulBhardwaj/c-project---time-dependent-temperature-field-around-a-nuclear-waste-rod-in-a-two-dimensional-model-/actions/workflows/ci.yml)
 [![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/c-project---time-dependent-temperature-field-around-a-nuclear-waste-rod-in-a-two-dimensional-model-&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py)
 
