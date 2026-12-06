@@ -90,9 +90,9 @@ c3.metric("Time above limit (anywhere)", f"{m['time_above_anywhere']:.1f} yr",
           help="Time during which at least one point of the domain exceeds the limit")
 c4.metric("Max radius above limit", f"{m['radius_exceeding']:.2f} m")
 c5, c6, c7, c8 = st.columns(4)
-c5.metric("Centre peak", f"{m['peak_T_centre']:.1f} C", f"at {m['peak_time_centre']:.2f} yr", delta_color="off")
+c5.metric(f"Centre peak, at {m['peak_time_centre']:.2f} yr", f"{m['peak_T_centre']:.1f} C")
 c6.metric("Time above limit (centre)", f"{m['time_above_centre']:.1f} yr")
-c7.metric(f"Probe r={pr:g} m peak", f"{m['peak_T_probe']:.1f} C", f"at {m['peak_time_probe']:.2f} yr", delta_color="off")
+c7.metric(f"Probe r={pr:g} m peak, at {m['peak_time_probe']:.2f} yr", f"{m['peak_T_probe']:.1f} C")
 c8.metric("Time above limit (probe)", f"{m['time_above_probe']:.1f} yr")
 if m["peak_T"] > s.limit:
     st.error(f"The limit of {s.limit:g} C is exceeded (peak {m['peak_T']:.1f} C).")
@@ -116,7 +116,7 @@ for n_ in notes:
 
 st.subheader("Temperature field")
 st.plotly_chart(heatmap_animation(res, s.limit, min(s.view, p.rb), start_time=m['peak_time']), width="stretch")
-st.caption("Press Play or drag the slider. Cyan line = temperature limit. The 2D picture is the radial profile rotated about the rod axis.")
+st.caption("Cyan line: temperature limit. The 2D picture is the radial profile rotated about the rod axis.")
 
 st.subheader("Temperature vs time")
 st.plotly_chart(series_figure(res, s.limit, pr), width="stretch")
