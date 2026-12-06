@@ -1,5 +1,8 @@
 # Waste Rod Thermal Simulator
 
+[![ci](https://github.com/RijulBhardwaj/c-project---time-dependent-temperature-field-around-a-nuclear-waste-rod-in-a-two-dimensional-model-/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm)](https://github.com/RijulBhardwaj/c-project---time-dependent-temperature-field-around-a-nuclear-waste-rod-in-a-two-dimensional-model-/actions/workflows/ci.yml)
+[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/c-project---time-dependent-temperature-field-around-a-nuclear-waste-rod-in-a-two-dimensional-model-&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py)
+
 How hot does the rock or backfill around a decaying heat source get over time, and does it exceed a safety limit?
 An engineering and teaching tool: a vectorised NumPy/SciPy solver, a Streamlit app, and the original C program
 (`PSPPROJECT-1.c`) it was ported from and validated against.
@@ -7,6 +10,22 @@ An engineering and teaching tool: a vectorised NumPy/SciPy solver, a Streamlit a
 **For:** students and engineers who want a quick, transparent estimate of the temperature around a heat-generating
 canister (peak temperature, when it occurs, how long a limit is exceeded, how far out it is exceeded).
 **Not for:** licensing or design decisions (see Limitations).
+
+### Screenshots
+
+<img src="docs/screenshots/sim.png" width="49%" alt="Simulator: temperature field, peak and time above limit">
+<img src="docs/screenshots/repo.png" width="49%" alt="Repository layout: canister spacing optimiser">
+<img src="docs/screenshots/validation.png" width="49%" alt="Validation against the C program and published benchmarks">
+
+## Quick start
+
+```bash
+pip install -r requirements-dev.txt
+streamlit run streamlit_app.py
+python -m pytest -q
+```
+
+Python 3.13. Or deploy it in one tap with the button above.
 
 ## Features
 - Sliders: rod power per metre, decay half-life, conductivity, volumetric heat capacity (diffusivity is derived), grid nodes,
@@ -102,11 +121,9 @@ Safety-case and layout engineers at waste-management organisations and consultan
 transparent first pass (seconds, no 3D FE model) lets teams explore power, conductivity, tunnel spacing and margin choices before running COMSOL/OpenGeoSys-class codes.
 
 ## Metrics before -> after
-Tests 19 -> 28 passing (new: decay curve, monotonicity, optimiser, grid convergence, 4 published benchmarks, page smoke test). Optimiser time: about 0.4 s per spacing solve (measured locally).
+Tests 17 -> 28 passing (new: decay curve, monotonicity, optimiser, grid convergence, 4 published benchmarks, page smoke test). Optimiser time: about 0.4 s per spacing solve (measured locally).
 Max benchmark deviation: 0.25 C / 0.15 m.
 
-## Deploy
-share.streamlit.io: repository above, branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13, no secrets. Local: `pip install -r requirements.txt && streamlit run streamlit_app.py`.
 
 ## Limitations
 - Radially symmetric 2D cross-section of an infinitely long rod: no axial heat loss, no repository layout, no neighbouring canisters.
@@ -119,7 +136,7 @@ share.streamlit.io: repository above, branch `ccr-89469e25-qxfhkm`, main file `s
 ## Run locally
     pip install -r requirements-dev.txt
     streamlit run streamlit_app.py
-    pytest                      # 17 tests incl. app smoke tests (AppTest) and the C comparison
+    pytest                      # 28 tests incl. app smoke tests (AppTest) and the C comparison
     python scripts/validate.py  # regenerate validation_results.json
 
 C program (needs gcc and make; warning-free with `-Wall -Wextra -std=c99 -pedantic`):
@@ -128,4 +145,15 @@ C program (needs gcc and make; warning-free with `-Wall -Wextra -std=c99 -pedant
     ./rod_c -k 3153.6 -ra 25 -rb 100 -n 19 -t0 10 -tc 1 -dt 0.001 -m 2001 [-fix 1]
 
 ## Deploy
-share.streamlit.io: repository root, main file `streamlit_app.py`, Python 3.13, `requirements.txt`.
+
+[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/c-project---time-dependent-temperature-field-around-a-nuclear-waste-rod-in-a-two-dimensional-model-&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py)
+
+share.streamlit.io: repository `RijulBhardwaj/c-project---time-dependent-temperature-field-around-a-nuclear-waste-rod-in-a-two-dimensional-model-`, branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13. Secrets: none.
+
+## Tests
+
+`python -m pytest -q` and `ruff check .`: 28 tests (solver, validation vs C program, benchmarks, repository model, AppTest smoke tests).
+
+## Data & licences
+
+Material presets come from the cited literature; the benchmark numbers are from SKB TR-03-09. The C program is the original coursework code (`PSPPROJECT-1.c`). No third-party datasets are bundled. No LICENSE file is present.
