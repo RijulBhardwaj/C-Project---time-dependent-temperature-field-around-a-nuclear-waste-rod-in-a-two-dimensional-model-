@@ -2,8 +2,8 @@
 
 **Live app:** [https://rijulbhardwaj-c-project---time-dependent--streamlit-app-njtnrz.streamlit.app/](https://rijulbhardwaj-c-project---time-dependent--streamlit-app-njtnrz.streamlit.app/)
 
-[![ci](https://github.com/RijulBhardwaj/c-project---time-dependent-temperature-field-around-a-nuclear-waste-rod-in-a-two-dimensional-model-/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm)](https://github.com/RijulBhardwaj/c-project---time-dependent-temperature-field-around-a-nuclear-waste-rod-in-a-two-dimensional-model-/actions/workflows/ci.yml)
-[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/c-project---time-dependent-temperature-field-around-a-nuclear-waste-rod-in-a-two-dimensional-model-&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py)
+[![ci](https://github.com/RijulBhardwaj/c-project---time-dependent-temperature-field-around-a-nuclear-waste-rod-in-a-two-dimensional-model-/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RijulBhardwaj/c-project---time-dependent-temperature-field-around-a-nuclear-waste-rod-in-a-two-dimensional-model-/actions/workflows/ci.yml)
+[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/c-project---time-dependent-temperature-field-around-a-nuclear-waste-rod-in-a-two-dimensional-model-&branch=main&mainModule=streamlit_app.py)
 
 How hot does the rock or backfill around a decaying heat source get over time, and does it exceed a safety limit?
 An engineering and teaching tool: a vectorised NumPy/SciPy solver, a Streamlit app, and the original C program
@@ -173,7 +173,7 @@ docs/                # DECISIONS.md and screenshots
 
 ## Deploy
 
-Use the "Deploy to Streamlit" badge above: branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13. No secrets.
+Use the "Deploy to Streamlit" badge above: branch `main`, main file `streamlit_app.py`, Python 3.13. No secrets.
 
 ## Data and licences
 
