@@ -14,6 +14,7 @@
 - NOT found/verified: ONDRAF/Andra canister figures (only the generic 90 C clay figure above); Posiva EPR 1830 W / BWR 1700 W figures were not confirmed in an opened document (the EPR preset uses 1830 W as an illustrative input, with the TR-03-09 decay curve).
 
 ## Elephant / goldfish table
+
 | Item | Elephant (constraints, history) | Goldfish (10 s) | Verdict |
 |---|---|---|---|
 | 1D radial solver, FTCS/CN | Validated vs C and analytic; keep exactly | Understandable teaching tool | KEEP |
