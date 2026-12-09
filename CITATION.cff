@@ -1,0 +1,19 @@
+# managed-by: geo-sync (regenerated from data/profile.json; delete this line to take ownership of the file)
+cff-version: 1.2.0
+message: "If you use or reference this project, please cite it as below."
+type: software
+title: "C Project time dependent temperature field around a nuclear waste rod in a two dimensional model"
+authors:
+  - given-names: "Rijul"
+    family-names: "Bhardwaj"
+    website: "https://personal-website.rijul-ec21.workers.dev/"
+repository-code: "https://github.com/RijulBhardwaj/C-Project---time-dependent-temperature-field-around-a-nuclear-waste-rod-in-a-two-dimensional-model-"
+url: "https://github.com/RijulBhardwaj/C-Project---time-dependent-temperature-field-around-a-nuclear-waste-rod-in-a-two-dimensional-model-"
+abstract: "Time-dependent 2D temperature field around a nuclear waste rod: C finite-difference solver with a Streamlit thermal simulator."
+keywords:
+  - "c"
+  - "heat-transfer"
+  - "numerical-methods"
+  - "python"
+  - "simulation"
+  - "streamlit"
